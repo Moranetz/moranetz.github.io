@@ -2,7 +2,7 @@
 
 Portfolio site for Marion Moranetz: research on human performance in autonomous systems.
 
-This repo is the public front door for the surrounding body of work. Its job is not to be technically impressive. Its job is to make the right projects legible fast.
+This repo is the public front door for the surrounding body of work. A visitor should be able to find the right project within a minute.
 
 For the deeper curated showcase, see [Moranetz/selected-work](https://github.com/Moranetz/selected-work) (live at [moranetz.github.io/selected-work](https://moranetz.github.io/selected-work/)).
 
@@ -14,12 +14,13 @@ For the deeper curated showcase, see [Moranetz/selected-work](https://github.com
 
 ## Repo Contents
 
-- `index.html`
-  main portfolio surface
-- `persuasion-max.html`
-  supporting product/project page
-- `privacy-policy.html`
-  privacy-policy page
+- `index.html`: main portfolio page
+- `persuasion-max.html`: supporting project page
+- `resume.html` and `resumes/`: resume
+- `research/`, `detector/`: research pages
+- `squatch/`, `stay-blurry/`: App Store support and privacy pages for those apps
+- `apps/`: support and privacy pages at the paths older App Store listings point to (WildHearts, and forwards for Squatch's old CalTracker paths)
+- `404.html`: not-found page
 
 ## Stack
 
