@@ -16,7 +16,6 @@ For the deeper curated showcase, see [Moranetz/selected-work](https://github.com
 
 - `index.html`: main portfolio page
 - `persuasion-max.html`: supporting project page
-- `resume.html` and `resumes/`: resume
 - `research/`, `detector/`: research pages
 - `squatch/`, `stay-blurry/`: App Store support and privacy pages for those apps
 - `apps/`: support and privacy pages at the paths older App Store listings point to (WildHearts, and forwards for Squatch's old CalTracker paths)
