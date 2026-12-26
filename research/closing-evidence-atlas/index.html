@@ -13,43 +13,45 @@
 <div class="page">
   <header>
     <p class="kicker">Measurement Layer &middot; Paper 05</p>
-    <h1>Fifteen of thirty-nine closing techniques have no evidence at all</h1>
+    <h1>Thirty-nine closing techniques, and what one search could find</h1>
     <p class="byline"><strong>Marion Moranetz</strong> &middot; Paper v1.0 &middot; k = 39 techniques &middot; 11,785 records screened</p>
     <div class="headrule" aria-hidden="true"></div>
-    <div class="gate"><div class="lbl">Citation gate</div><p>Pre-registered before the search ran. PRISMA 2020 systematic review, Bayesian random-effects meta-analysis, production run completed 2026-09-04 with exact MCMC. Every fit converged with zero divergent transitions. The paper carries its own headline correction: an earlier pilot estimate overstated how many credible intervals excluded zero, and the correction is logged as a protocol deviation rather than absorbed.</p></div>
+    <div class="gate"><div class="lbl">Citation gate</div><p>PRISMA 2020 systematic review, Bayesian random-effects meta-analysis, production run completed 2026-09-04 with exact MCMC. Every fit converged with zero divergent transitions. The paper carries its own headline correction: an earlier pilot estimate overstated how many credible intervals excluded zero, and the correction is logged as a protocol deviation rather than absorbed.</p></div>
+    <div class="gate"><div class="lbl">Correction, December 2026</div><p>Earlier versions said fifteen of these techniques had no peer-reviewed experiment. That was wrong. The search mostly used sales-floor names, and researchers use other words. A quick second search found direct tests of three: <a href="https://doi.org/10.1016/j.jretconser.2010.11.006">mirroring</a>, <a href="https://doi.org/10.1037/pspi0000016">bracketing</a> and the <a href="https://doi.org/10.1093/jeea/jvx051">puppy-dog close</a>. A fourth was tested for trust instead of sales, and three have tests of a related idea. For eight, nothing has turned up yet. This covered titles and abstracts in one database, so expect it to change.</p></div>
   </header>
   <article>
 <section class="abstract">
 <div class="lbl">Abstract</div>
-<p>The sales-training industry teaches roughly forty named closing techniques as settled craft. This is a pre-registered PRISMA 2020 systematic review and Bayesian random-effects meta-analysis asking a question nobody appears to have asked in one place: which of them survive contact with the empirical literature? Across seven public databases, 11,785 unique records were screened. <strong>Fifteen of the thirty-nine named techniques have no peer-reviewed empirical study behind them at all.</strong> Of those that do, exactly <strong>two</strong> clear the pre-registered threshold of five or more eligible studies for a primary meta-analysis, and both are message-framing effects at roughly a third of a standard deviation: gain framing at Hedges' <em>g</em> = 0.35, 95% CrI [0.25, 0.46], and loss framing at <em>g</em> = 0.32, [0.21, 0.44]. Neither is a closing technique in the sense the industry sells one. Both are decisions about how to word a message. The analysis is reported with its own headline correction attached: an earlier pilot estimate overstated how many intervals excluded zero, and the correction is logged rather than absorbed.</p>
+<p>The sales-training industry teaches roughly forty named closing techniques as settled craft. This is a PRISMA 2020 systematic review and Bayesian random-effects meta-analysis asking a question nobody appears to have asked in one place: which of them survive contact with the empirical literature? Across seven public databases, 11,785 unique records were screened. For fifteen of the thirty-nine the search reported nothing that met its criteria, and at least three of those have been tested. The pooled effect sizes first published here are withdrawn. The gain-framing and loss-framing results came from the same studies, which compare the two with each other, and the code dropped the direction of most effects. What remains is the list of techniques, the search records and an account of what went wrong.</p>
 </section>
 <section>
 <h2>1. The question, and why it had not been answered</h2>
 <p>Every named closing technique arrives with the same warrant, which is that it works. Assumptive close, alternative choice, puppy dog, takeaway, Ben Franklin, foot in the door. The warrant is almost never a citation. It is a trainer, a book, a floor manager, or a number from a deck with no method behind it.</p>
 <p>That is an odd situation for a body of practice this commercially consequential, and it is a tractable one. The techniques are named, so they are enumerable. Named things can be searched for. If a technique has been tested, the test is findable; if it has not, the absence is itself a finding and the most useful one available.</p>
-<p>So the design here is deliberately unglamorous. Enumerate the taxonomy, pre-register the search and the analysis before running either, screen the corpus, extract what can be extracted, pool what can be pooled, and publish in whichever direction the numbers land.</p>
+<p>So the design here is deliberately unglamorous. Enumerate the taxonomy, write down the search and the analysis, screen the corpus, extract what can be extracted, pool what can be pooled, and publish in whichever direction the numbers land.</p>
 </section>
 <section>
 <h2>2. What was done</h2>
 <p>The taxonomy holds <strong>39 named techniques</strong>. The search covered seven public databases: PubMed, OpenAlex, Crossref, Semantic Scholar, arXiv, OSF Registrations and ClinicalTrials.gov. It returned 12,416 raw records, reducing to <strong>11,785 unique</strong> after deduplication.</p>
-<p>Screening ran in stages against pre-registered inclusion criteria. Full-text extraction reached 44 records, of which 26 yielded an effect size convertible to a common scale. The others reported narrative results, F-statistics without degrees of freedom, or nothing extractable from the open-access version, and each is marked as such rather than dropped quietly.</p>
-<p>The meta-analytic model, pre-registered before any analysis ran:</p>
+<p>Screening ran in stages against planned inclusion criteria. Full-text extraction reached 44 records, of which 26 yielded an effect size convertible to a common scale. The others reported narrative results, F-statistics without degrees of freedom, or nothing extractable from the open-access version, and each is marked as such rather than dropped quietly.</p>
+<p>The meta-analytic model:</p>
 <ul>
 <li>Study effects distributed Normal around a technique-level mean, with each study's standard error fixed at the extracted value</li>
 <li>A weakly-informative Normal(0, 0.5) prior on the pooled effect, on the Hedges' <em>g</em> scale</li>
 <li>A weakly-informative Half-Normal(0.3) prior on between-study heterogeneity</li>
 <li>Four chains, four thousand iterations, two thousand warmup, seed fixed in advance</li>
 </ul>
-<p>Every fit converged on the first attempt. Worst R-hat across all fits was 1.0038 against a pre-registered gate of 1.01, minimum effective sample size was 1,648 against a gate of 1,000, and there were <strong>zero divergent transitions</strong> anywhere.</p>
+<p>Every fit converged on the first attempt. Worst R-hat across all fits was 1.0038 against a planned gate of 1.01, minimum effective sample size was 1,648 against a gate of 1,000, and there were <strong>zero divergent transitions</strong> anywhere.</p>
 </section>
 <section>
 <h2>3. The result</h2>
+<p><strong>Withdrawn, December 2026. Please don't cite the numbers in this section.</strong> All seven loss-framing effects are the same seven numbers used for gain framing. Those studies compare one with the other, so both can't win. The code also dropped the direction of F and t results, which made them positive whichever side won. In a simulation with no real effect, that method reported one about half the time. The figures stay here so the mistake can be checked.</p>
 <figure>
 <svg viewBox="0 0 760 400" role="img" aria-label="Forest plot. Two primary techniques with credible intervals excluding zero, four exploratory ones, two of which include zero.">
   <line x1="286" y1="34" x2="286" y2="326" stroke="#241f19" stroke-width="1" stroke-dasharray="4 4" opacity=".4"/>
   <text x="286" y="26" class="f-lab" text-anchor="middle">0</text>
 
-  <text x="14" y="50" class="f-key" fill="#4a5d23">PRIMARY &mdash; clears the pre-registered k &ge; 5 bar</text>
+  <text x="14" y="50" class="f-key" fill="#4a5d23">PRIMARY &mdash; clears the planned k &ge; 5 bar</text>
   <g>
     <line x1="331" y1="82" x2="369" y2="82" stroke="#4a5d23" stroke-width="2.6"/>
     <circle cx="349" cy="82" r="5" fill="#4a5d23"/>
@@ -93,16 +95,16 @@
     <text x="196" y="370">&minus;0.5</text><text x="286" y="370">0</text><text x="376" y="370">0.5</text>
     <text x="466" y="370">1.0</text><text x="556" y="370">1.5</text><text x="646" y="370">2.0</text>
   </g>
-  <text x="448" y="390" class="f-lab" text-anchor="middle">pooled Hedges&rsquo; g, 95% credible interval &middot; 39 techniques, 15 with no study at all, 2 clearing the bar</text>
+  <text x="448" y="390" class="f-lab" text-anchor="middle">pooled Hedges&rsquo; g, 95% credible interval &middot; 39 techniques, 2 clearing the bar</text>
 </svg>
-<figcaption><b>Figure 1 &mdash; what forty years of sales-closing doctrine reduces to</b>
-Pooled effects from the production run. The pre-registered plan sets the primary model at five or more eligible studies. Two techniques reach it, both are message-framing effects, and both land near a third of a standard deviation with low heterogeneity. The four below the line are shown because hiding them would be the same failure this review documents, not because they are findings. Two of those four cross zero.</figcaption>
+<figcaption><b>Figure 1 &mdash; the six techniques with enough data to pool</b>
+Pooled effects from the production run. The plan sets the primary model at five or more eligible studies. Two techniques reach it, both are message-framing effects, and both land near a third of a standard deviation with low heterogeneity. The four below the line are shown because hiding them would be the same failure this review documents, not because they are findings. Two of those four cross zero.</figcaption>
 </figure>
 
-<p>The pre-registered plan sets the primary model at five or more eligible studies per technique. Two of thirty-nine reach it.</p>
+<p>The plan sets the primary model at five or more eligible studies per technique. Two of thirty-nine reach it.</p>
 <div class="tblwrap"><table><thead><tr><th>Technique</th><th>k</th><th>Hedges' g</th><th>95% CrI</th><th>P(g &gt; 0)</th><th>P(g &gt; 0.20)</th><th>tau</th><th>Prediction interval</th></tr></thead><tbody>
 <tr><td>gain-framing</td><td>9</td><td>0.35</td><td>[0.25, 0.46]</td><td>1.000</td><td>0.996</td><td>0.05</td><td>[+0.16, +0.56]</td></tr>
-<div class="tblwrap"><table><thead><tr><th>loss-framing</th><th>7</th><th>0.32</th><th>[0.21, 0.44]</th><th>1.000</th><th>0.980</th><th>0.05</th><th>[+0.10, +0.55]</th></tr></thead><tbody>
+<tr><td>loss-framing</td><td>7</td><td>0.32</td><td>[0.21, 0.44]</td><td>1.000</td><td>0.980</td><td>0.05</td><td>[+0.10, +0.55]</td></tr>
 </tbody></table></div>
 <p>The prediction interval is the line worth reading twice. It is the interval a <em>new</em> study is expected to fall in, not the interval on the average, and for both framing effects it excludes zero. Combined with heterogeneity near 0.05, that says the effect is not merely positive on average but consistent: the corpus is not a scatter of contradictory findings with a positive mean, it is a set of studies that mostly agree.</p>
 <p>Four further techniques produced posteriors but sit below the threshold. They are reported as exploratory and underpowered, because omitting them would be the same selective reporting this review exists to document.</p>
@@ -110,7 +112,7 @@ Pooled effects from the production run. The pre-registered plan sets the primary
 <tr><td>regulatory-fit</td><td>3</td><td>0.47</td><td>[0.18, 0.70]</td></tr>
 <tr><td>commitment-consistency</td><td>2</td><td>0.55</td><td>[0.09, 0.85]</td></tr>
 <tr><td>extreme-anchor</td><td>2</td><td>0.39</td><td>[−0.14, 0.77]</td></tr>
-<div class="tblwrap"><table><thead><tr><th>social-proof</th><th>2</th><th>0.68</th><th>[−0.03, 1.26]</th></tr></thead><tbody>
+<tr><td>social-proof</td><td>2</td><td>0.68</td><td>[−0.03, 1.26]</td></tr>
 </tbody></table></div>
 <p>At k = 2 a hierarchical model is reporting the prior plus two data points. Every one of these four has a prediction interval spanning zero.</p>
 </section>
@@ -122,16 +124,18 @@ Pooled effects from the production run. The pre-registered plan sets the primary
 </section>
 <section>
 <h2>5. What this does and does not license</h2>
-<p>It does not license the claim that the other thirty-seven techniques do not work. Absence of evidence is what was measured, and for fifteen of them the absence is total: no study, not a null study. The honest statement is that the industry teaches as established a body of practice for which, in most cases, nobody has looked.</p>
-<p>It does license one thing firmly. If a trainer asserts that a specific named close reliably lifts conversion, the burden is now locatable. Either the technique is one of the two with pooled support, in which case the effect is about a third of a standard deviation and the technique is message framing, or the citation does not exist and can be asked for.</p>
+<p>It does not license the claim that the other thirty-seven techniques do not work. For fifteen of them the first search reported nothing, and at least three of those have been tested.</p>
+<p>If a trainer says a named close reliably lifts conversion, ask for the study. This review can't currently tell you which closes work.</p>
 </section>
 <section>
 <h2>6. Limits, stated plainly</h2>
 <ul>
-<li>The binding constraint is <strong>extraction, not search</strong>. The Stage-1 corpus is large; the extracted set is 44 records because open-access full text is what could be read.</li>
+<li><strong>This study was not pre-registered.</strong> Earlier versions of this page said it was, and that was wrong. The protocol is dated May 10, 2026, the day the search ran, and both went public in the same upload. Nobody outside can check which came first. The final analysis ran in September, after the analysis plan was public.</li>
+<li>The extracted set is 44 records because open-access full text is what could be read.</li>
+<li>An AI model (Claude Opus 4.7) screened 900 records and automated rules excluded 7,938. Another 2,947 were never decided. No second person has checked the screening.</li>
 <li>Effect-size conversion from eta-squared, F and t statistics is approximate, and the conversion function is public and auditable.</li>
-<li>The search covered public databases only, which leaves an estimated 5 to 15 percent coverage gap in older marketing-journal records. Logged before results were seen.</li>
-<li>The pre-registered engine was R with brms and Stan. The production run used NumPyro's No-U-Turn sampler after the R toolchain proved uninstallable in the analysis window. Same model, same priors, same seed, same chain and iteration counts. Logged as a deviation.</li>
+<li>The search covered public databases only, and it mostly used practitioner names for the techniques. A later check looked for 32 studies known to exist and found 15 of them in the records. Some of the 32 would not have qualified for the review.</li>
+<li>The planned engine was R with brms and Stan. The production run used NumPyro's No-U-Turn sampler after the R toolchain proved uninstallable in the analysis window. Same model, same priors, same seed, same chain and iteration counts. Logged as a deviation.</li>
 <li>Every number here regenerates from the public repository.</li>
 </ul>
 </section>
@@ -148,7 +152,6 @@ Pooled effects from the production run. The pre-registered plan sets the primary
     <a href="../evolved-substrate/">The Evolved Substrate</a> &middot;
     <a href="../closing-evidence-atlas/">The Closing Evidence Atlas</a> &middot;
     <a href="../value-ledger/">The Value Ledger</a> &middot;
-    <a href="../conveying-value/">Conveying Value to the Tribe</a> &middot;
     <a href="../">Index</a>
   </div>
   <footer>

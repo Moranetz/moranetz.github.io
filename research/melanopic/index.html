@@ -5,7 +5,7 @@
 <style>
   :root{
     --bg:#0b0f18; --bg2:#111725; --panel:#141b2b; --line:#26304a;
-    --ink:#eaf0fb; --sub:#a8b4cc; --faint:#6b768f;
+    --ink:#eaf0fb; --sub:#a8b4cc; --faint:#AFB7C8;
     --cyan:#4fd3e8; --cyan-soft:#2a6b78; --cyan-field:#0e2730;
     --amber:#e8a24f; --amber-field:#2a2013;
     --danger:#e86a7a;
@@ -103,7 +103,12 @@
   <h1>Blue light filters don't work. <em>Palettes do.</em></h1>
   <p class="deck">A visual neuroscientist recently argued that blue-light filters are near-useless, because <b>total luminance</b>, not blue hue, drives the melanopsin signal that suppresses melatonin. I built an instrument to measure it per pixel, and my own data agrees with him. But it also shows two things his piece doesn't: <b>"just go dark" isn't safe either</b>, and there is a fix a filter structurally cannot reach.</p>
 
-  <section>
+  <section id="correction" style="border:1px solid #e8a24f;border-radius:12px;padding:20px 22px;margin:24px 0">
+    <div class="tag">Correction</div>
+    <p><strong>I got the main claim wrong.</strong> I tested one red filter, saw the text disappear, and wrote that there was nothing in between. Then I ran the same instrument on 441 filters. On black text and a white page, one that removes the blue and a quarter of the green cuts the dose 4.9× and still clears the contrast floor I use for body text (Lc 75). On a dark page, a filter beat my own night palette, 2.7× to 1.7×, with a tenth of the page counted as text.</p>
+    <p>I also compared colours of different brightness and called them equally dark. That's fixed in Figure 3. Figure 4 and the ending are left as I wrote them, so you can see what I claimed. These numbers come from a model of one screen. They don't show what helps anyone sleep.</p>
+  </section>
+<section>
     <div class="tag">Figure 1 · the receptor</div>
     <div class="fig">
       <div class="cap">Melanopsin sensitivity, by wavelength</div>
@@ -165,9 +170,9 @@
   <section>
     <div class="tag">Figure 3 · the finding his piece doesn't have</div>
     <div class="fig">
-      <div class="cap">The same dark fields, rescaled — hue swings dose ~10×</div>
+      <div class="cap">The same dark fields, rescaled. They differ in brightness as well as hue</div>
       <div class="figtitle">"Just go dark" isn't safe. A gentle dark blue doses hardest.</div>
-      <div class="figsub">Zoom into the darks and the hue reappears. My "calm" dark blue world carries a melanopic ratio of <span class="mono" style="color:var(--cyan)">1.87</span> — 87% more melanopic light per unit brightness than a neutral of the same lightness. Among fields that look equally dark, it doses ~4.7× a neutral grey and ~10× a red-shifted one.</div>
+      <div class="figsub">Zoom into the darks and the hue reappears. My "calm" dark blue world carries a melanopic ratio of <span class="mono" style="color:var(--cyan)">1.87</span> — 87% more melanopic light per unit brightness than a neutral of the same lightness. At equal brightness that is about 1.9× a neutral grey and 3.6× a red-shifted one. The bars below show bigger gaps because the dark blue is also a brighter colour than the others.</div>
       <div class="bars">
         <div class="bar"><div class="lbl"><span class="sw" style="background:#1E4864"></span>dark blue · r&nbsp;1.87</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="num">0.109</div></div>
         <div class="bar"><div class="lbl"><span class="sw" style="background:#24405C"></span>gentle blue · r&nbsp;1.85</div><div class="track"><div class="fill" style="width:81%"></div></div><div class="num">0.089</div></div>
