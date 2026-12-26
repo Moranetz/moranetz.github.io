@@ -542,6 +542,11 @@ header .tagline {
   line-height: 1.1;
 }
 
+.label .chem-name.long {
+  font-size: 0.82rem;
+  letter-spacing: 0;
+}
+
 .label .project-name {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.6rem;
@@ -1590,7 +1595,7 @@ function buildBottle(project, idx) {
     createElement('div', 'label-stain'),
     pharmacy,
     createElement('div', 'divider'),
-    createElement('div', 'chem-name', project.chemName),
+    createElement('div', project.chemName.length > 10 ? 'chem-name long' : 'chem-name', project.chemName),
     createElement('div', 'project-name', `(${project.project})`),
     createElement('div', 'description', project.desc),
     rxInfo,
