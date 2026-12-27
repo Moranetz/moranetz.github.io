@@ -80,6 +80,9 @@
 
   /* print: the screen design is dark by intent; PDF must be legible on paper */
   @media print {
+    :root{--ink:#14171f;--sub:#3a4250;--faint:#4a5260;--cyan:#0b6b7d;--danger:#a3122a}
+    .keyline{background:#fff !important}
+    .screen{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     body{background:#fff !important;color:#14171f !important;background-image:none !important}
     .wrap{max-width:100%;padding:0}
     .eyebrow,.pk,.fig .cap{color:#8c1515 !important}
