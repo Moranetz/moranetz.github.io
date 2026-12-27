@@ -116,7 +116,7 @@
   </div>
 
   <div class="foot" id="foot">
-    Mechanism v0.3 — a working prototype. The rule layer runs in your browser; the live judge asks Claude on <b>your</b> account (first use asks permission). <b>Preliminary evaluation:</b> on a 23-turn independent adversarial test set, rule + judge scored F1 0.91 (P 0.91 / R 0.91) — the rule layer alone is a high-precision floor (F1 0.25), the judge supplies the recall. This is a preliminary self-evaluation, <b>not</b> a human-validated inter-annotator (κ) study. Taxonomy: 20 mechanisms; empirically-empty folklore (embedded commands, NLP, subliminal) is excluded by design. Density is a truthfulness prior, not a verdict.
+    Mechanism v0.3 — a working prototype. The rule layer runs in your browser; the live judge asks Claude on <b>your</b> account (first use asks permission). <b>How far to trust it:</b> on 23 test turns, one recorded run of the rules and the judge together scored F1 0.91 (precision 0.91, recall 0.91). An AI wrote those turns and another labelled them, so no person has checked that number, and a new run could come out differently. The rules on their own miss most examples that avoid the obvious words. Taxonomy: 20 mechanisms; empirically-empty folklore (embedded commands, NLP, subliminal) is excluded by design. Density is a truthfulness prior, not a verdict.
   </div>
 </div>
 
