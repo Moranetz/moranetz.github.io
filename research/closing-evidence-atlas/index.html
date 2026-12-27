@@ -14,15 +14,15 @@
   <header>
     <p class="kicker">Measurement Layer &middot; Paper 05</p>
     <h1>Thirty-nine closing techniques, and what one search could find</h1>
-    <p class="byline"><strong>Marion Moranetz</strong> &middot; Paper v1.0 &middot; k = 39 techniques &middot; 11,785 records screened</p>
+    <p class="byline"><strong>Marion Moranetz</strong> &middot; Paper v1.0 &middot; k = 39 techniques &middot; 11,785 records found</p>
     <div class="headrule" aria-hidden="true"></div>
-    <div class="gate"><div class="lbl">Citation gate</div><p>PRISMA 2020 systematic review, Bayesian random-effects meta-analysis, production run completed 2026-09-04 with exact MCMC. Every fit converged with zero divergent transitions. The paper carries its own headline correction: an earlier pilot estimate overstated how many credible intervals excluded zero, and the correction is logged as a protocol deviation rather than absorbed.</p></div>
+    <div class="gate"><div class="lbl">Before you cite this</div><p>The effect sizes and the count of untested techniques are withdrawn. The search records and the scripts that show both errors are public.</p></div>
     <div class="gate"><div class="lbl">Correction, December 2026</div><p>Earlier versions said fifteen of these techniques had no peer-reviewed experiment. That was wrong. The search mostly used sales-floor names, and researchers use other words. A quick second search found direct tests of three: <a href="https://doi.org/10.1016/j.jretconser.2010.11.006">mirroring</a>, <a href="https://doi.org/10.1037/pspi0000016">bracketing</a> and the <a href="https://doi.org/10.1093/jeea/jvx051">puppy-dog close</a>. A fourth was tested for trust instead of sales, and three have tests of a related idea. For eight, nothing has turned up yet. This covered titles and abstracts in one database, so expect it to change.</p></div>
   </header>
   <article>
 <section class="abstract">
 <div class="lbl">Abstract</div>
-<p>The sales-training industry teaches roughly forty named closing techniques as settled craft. This is a PRISMA 2020 systematic review and Bayesian random-effects meta-analysis asking a question nobody appears to have asked in one place: which of them survive contact with the empirical literature? Across seven public databases, 11,785 unique records were screened. For fifteen of the thirty-nine the search reported nothing that met its criteria, and at least three of those have been tested. The pooled effect sizes first published here are withdrawn. The gain-framing and loss-framing results came from the same studies, which compare the two with each other, and the code dropped the direction of most effects. What remains is the list of techniques, the search records and an account of what went wrong.</p>
+<p>The sales-training industry teaches roughly forty named closing techniques as settled craft. This is a PRISMA 2020 systematic review and Bayesian random-effects meta-analysis asking a question nobody appears to have asked in one place: which of them survive contact with the empirical literature? Across seven public databases, the search found 11,785 unique records. A quarter of them were never screened. For fifteen of the thirty-nine the search reported nothing that met its criteria, and at least three of those have been tested. The pooled effect sizes first published here are withdrawn. The gain-framing and loss-framing results came from the same studies, which compare the two with each other, and the code dropped the direction of most effects. What remains is the list of techniques, the search records and an account of what went wrong.</p>
 </section>
 <section>
 <h2>1. The question, and why it had not been answered</h2>
@@ -132,7 +132,7 @@ Pooled effects from the production run. The plan sets the primary model at five 
 <ul>
 <li><strong>This study was not pre-registered.</strong> Earlier versions of this page said it was, and that was wrong. The protocol is dated May 10, 2026, the day the search ran, and both went public in the same upload. Nobody outside can check which came first. The final analysis ran in September, after the analysis plan was public.</li>
 <li>The extracted set is 44 records because open-access full text is what could be read.</li>
-<li>An AI model (Claude Opus 4.7) screened 900 records and automated rules excluded 7,938. Another 2,947 were never decided. No second person has checked the screening.</li>
+<li>An AI model (Claude Opus 4.7) screened 900 records and automated rules excluded 7,938. Another 2,947 were never decided. No person has checked the screening.</li>
 <li>Effect-size conversion from eta-squared, F and t statistics is approximate, and the conversion function is public and auditable.</li>
 <li>The search covered public databases only, and it mostly used practitioner names for the techniques. A later check looked for 32 studies known to exist and found 15 of them in the records. Some of the 32 would not have qualified for the review.</li>
 <li>The planned engine was R with brms and Stan. The production run used NumPyro's No-U-Turn sampler after the R toolchain proved uninstallable in the analysis window. Same model, same priors, same seed, same chain and iteration counts. Logged as a deviation.</li>
