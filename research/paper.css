@@ -1,7 +1,4 @@
-/* Ported from ~/Developer/marion-sites/stanford-essay/index.html.
-   Palette, grain, measure, kicker, headrule, drop cap and print rules are that file's.
-   Everything below the RESEARCH EXTENSIONS line is derived in the same language
-   for the parts an essay does not have: sections, figures, tables, grades, references. */
+/* Paper style for the research pages: palette, grain, type, figures, tables and print rules. */
 
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
