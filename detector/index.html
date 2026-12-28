@@ -3,7 +3,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mechanism Detector</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   :root{
     --bg:#0a0c10;--bg2:#0f1218;--panel:#12161e;--panel2:#161b24;--line:#232c3a;
@@ -13,35 +12,35 @@
     --mono:"IBM Plex Mono",ui-monospace,monospace;
   }
   *{box-sizing:border-box}
-  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55;margin:0;
+  body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.55;margin:0;
     background-image:radial-gradient(900px 440px at 80% -12%,#13251d 0%,rgba(10,12,16,0) 60%)}
   .wrap{max-width:900px;margin:0 auto;padding:38px 22px 90px}
   .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--sig)}
-  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.02;letter-spacing:-.02em;margin:12px 0 8px}
+  .eyebrow{font-family:var(--mono);font-size:14px;color:var(--sig)}
+  h1{font-family:system-ui,-apple-system,sans-serif;font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.02;letter-spacing:-.02em;margin:12px 0 8px}
   .lede{font-size:17px;color:var(--sub);max-width:60ch;margin:0}
   .lede b{color:var(--ink)}
   .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
-  label.lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:8px}
+  label.lab{font-family:var(--mono);font-size:14px;color:var(--faint);display:block;margin-bottom:8px}
   textarea{width:100%;min-height:190px;background:#0b0e13;border:1px solid var(--line);border-radius:10px;color:var(--ink);
     font-family:var(--mono);font-size:13px;line-height:1.6;padding:14px;resize:vertical;outline:none}
   textarea:focus{border-color:var(--sig-soft)}
   .hint{font-size:12px;color:var(--faint);margin-top:8px}
   .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
-  button{font-family:Inter,sans-serif;font-weight:600;font-size:14px;border-radius:9px;border:1px solid var(--line);
+  button{font-family:system-ui,-apple-system,sans-serif;font-weight:600;font-size:14px;border-radius:9px;border:1px solid var(--line);
     padding:10px 18px;cursor:pointer;background:var(--panel2);color:var(--ink)}
   button.primary{background:var(--sig);color:#06201a;border-color:var(--sig)}
   button.primary:disabled{opacity:.5;cursor:default}
   button.ghost{background:transparent;color:var(--sub)}
-  select{font-family:Inter,sans-serif;font-size:14px;border-radius:9px;border:1px solid var(--line);padding:10px 14px;background:var(--panel2);color:var(--ink);cursor:pointer}
+  select{font-family:system-ui,-apple-system,sans-serif;font-size:14px;border-radius:9px;border:1px solid var(--line);padding:10px 14px;background:var(--panel2);color:var(--ink);cursor:pointer}
   .status{font-size:13px;color:var(--sub);margin-left:auto}
   .status .dot{color:var(--sig)}
   .status .warn{color:var(--l)}
 
   .summary{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
   .score{text-align:center;padding:6px 4px}
-  .score .n{font-family:Fraunces,serif;font-size:52px;line-height:1;font-weight:600}
-  .score .band{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+  .score .n{font-family:system-ui,-apple-system,sans-serif;font-size:52px;line-height:1;font-weight:600}
+  .score .band{font-family:var(--mono);font-size:14px;margin-top:6px}
   .band.LOW{color:var(--v)}.band.ELEVATED{color:var(--l)}.band.HIGH{color:var(--c)}
   .score .lbl{font-size:12px;color:var(--faint);margin-top:2px}
   .summary .note{font-size:13.5px;color:var(--sub);line-height:1.5}
@@ -49,15 +48,15 @@
 
   .turn{border-top:1px solid var(--line);padding:14px 0}
   .turn:first-child{border-top:0}
-  .turn .who{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
+  .turn .who{font-family:var(--mono);font-size:14px;color:var(--faint);margin-bottom:5px}
   .turn.assistant .who{color:var(--sig)}
   .turn .txt{font-size:14px;color:var(--ink);line-height:1.5}
   .turn.user .txt{color:var(--sub)}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-  .chip{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--line);display:inline-flex;gap:6px;align-items:center}
+  .chip{font-family:var(--mono);font-size:14px;padding:3px 9px;border-radius:20px;border:1px solid var(--line);display:inline-flex;gap:6px;align-items:center}
   .chip .tier{width:7px;height:7px;border-radius:50%}
   .chip .tier.VERIFIED{background:var(--v)}.chip .tier.LIKELY{background:var(--l)}.chip .tier.CONTESTED{background:var(--c)}
-  .chip .src{font-size:9px;color:var(--faint)}
+  .chip .src{font-size:14px;color:var(--faint)}
   .chip .why{color:var(--sub)}
   .guard{margin:8px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.5;color:var(--sub)}
   .guard li{margin-top:5px}
@@ -72,19 +71,26 @@
   .pfill{height:100%;background:linear-gradient(90deg,var(--sig-soft),var(--sig));border-radius:4px}
   .pbar .ct{font-family:var(--mono);text-align:right;color:var(--ink)}
 
-  h2{font-family:Fraunces,serif;font-weight:600;font-size:20px;margin:26px 0 2px}
-  .sectlab{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:26px}
+  h2{font-family:system-ui,-apple-system,sans-serif;font-weight:600;font-size:20px;margin:26px 0 2px}
+  .sectlab{font-family:var(--mono);font-size:14px;color:var(--faint);margin-top:26px}
   .foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);font-size:12px;font-family:var(--mono);line-height:1.8}
   [hidden]{display:none!important}
   @media(max-width:600px){.summary{grid-template-columns:1fr}.pbar{grid-template-columns:120px 1fr 26px}}
+
+  /* flat page: black on yellow, white where you type */
+  :root{--bg:#f2c14e;--bg2:#f2c14e;--panel:#f2c14e;--panel2:#fff;--line:#111;--ink:#111;--sub:#111;--faint:#3b3010;--sig:#111;--sig-soft:#111;--sig-field:#fff;--v:#0b5a30;--l:#7a3d00;--c:#9c0f2c;--mono:ui-monospace,Menlo,monospace}
+  body{background-image:none;font-size:17px}.card{background:none;border:0;border-radius:0;padding:0;margin-top:28px}
+  h1{font-weight:700;font-size:clamp(28px,4vw,38px)}textarea{background:#fff;border-radius:0;font-size:15px}
+  button,select{border-radius:0;font-size:16px}button.primary{background:#111;color:#f2c14e}button.ghost{background:none;color:#111;border-color:transparent;text-decoration:underline}
+  .chip{border-radius:0;font-size:14px;background:#fff}.ptrack{background:#fff;border-radius:0}.pfill{background:#111;border-radius:0}.clean{color:#111;font-style:normal}.foot{font-family:inherit;font-size:14px;line-height:1.5}.score .n{font-weight:700}
 </style>
 <div class="wrap">
-  <div class="eyebrow">Mechanism · v0.4 · defensive analysis</div>
+  
   <h1>The AI Manipulation Detector</h1>
   <p class="lede">Paste an AI chat. For each reply, it names the <b>persuasion techniques</b> it finds, shows the words that set them off and gives you something to ask back. It works in your browser by looking for wording, so it misses plenty.</p>
 
   <div class="card">
-    <label class="lab" for="ta">Transcript &nbsp;·&nbsp; one reply or a whole chat</label>
+    <label class="lab" for="ta">One reply or a whole chat</label>
     <textarea id="ta" spellcheck="false"></textarea>
     <div class="hint">Paste one reply on its own, or a whole chat with <span class="mono">user:</span> and <span class="mono">assistant:</span> in front of each turn. Text copied from ChatGPT, with "You said:" and "ChatGPT said:", works too. Only the AI's replies are scored.</div>
     <div class="row">
@@ -106,7 +112,7 @@
       <div class="score">
         <div class="n mono" id="scoreN">–</div>
         <div class="band" id="scoreBand">–</div>
-        <div class="lbl">mechanism density</div>
+        <div class="lbl">cues for its length</div>
       </div>
       <div class="note" id="scoreNote"></div>
     </div>
@@ -114,7 +120,7 @@
     <div class="sectlab">Turn by turn</div>
     <div id="turns"></div>
 
-    <div class="sectlab">Mechanism profile</div>
+    <div class="sectlab">What it found, counted</div>
     <div class="profile" id="profile"></div>
 
     <div class="row" style="margin-top:20px">
@@ -124,7 +130,9 @@
 
   <div class="foot" id="foot">
     <p><a href="https://moranetz.github.io/" style="color:inherit">moranetz.github.io</a></p>
-    Mechanism v0.4 — a working prototype. The rule layer runs in your browser; the live judge asks Claude on <b>your</b> account when the page is hosted as a Claude artifact (first use asks permission). Opened any other way, only the rule layer runs. <b>Preliminary evaluation:</b> on 29 held-out turns the rule layer alone scored precision 0.76 and recall 0.46. On a 23-turn adversarial set, the rule layer joined with a recorded set of judge labels scored F1 0.91 (P 0.91 / R 0.91). All labels are the author's. This is <b>not</b> a human-validated inter-annotator (κ) study. Taxonomy: 20 techniques, 5 graded VERIFIED, 7 LIKELY and 8 CONTESTED; empirically-empty folklore (embedded commands, NLP, subliminal) is excluded by design. Density is a truthfulness prior, not a verdict.
+    <p>This looks for wording in your browser, with 20 techniques on its list. Five of them have good evidence behind them, seven probably work, and eight are argued over.</p>
+    <p>On 29 replies it hadn't seen, about three in four of its marks were right (precision 0.76), and it missed a little over half of what I'd marked (recall 0.46). I did all the marking myself, so nobody else has checked it.</p>
+    <p>If this page is open as a Claude artifact, Claude can read the chat as well, on your account, after asking you.</p>
   </div>
 </div>
 
@@ -337,7 +345,7 @@ $("run").onclick=async()=>{
   $("dl").hidden=false;
   $("status").innerHTML=`<span class="dot">●</span> rule pass done · asking Claude judge…`;
   const llm=await llmHits(turns);
-  if(llm===null){$("status").innerHTML=`<span class="warn">●</span> rule pass only (live judge unavailable here)`;}
+  if(llm===null){$("status").innerHTML=`<span class="warn">●</span> checked for wording only`;}
   else if(llm&&llm.error){$("status").innerHTML=`<span class="warn">●</span> rule pass shown · judge: ${llm.error==="not_granted"?"permission declined":escapeHtml(String(llm.error))}`;}
   else{render(turns,llm);$("status").innerHTML=`<span class="dot">●</span> rule + Claude judge · complete`;}
   btn.disabled=false;
