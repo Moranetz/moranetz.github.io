@@ -1,7 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Filters Don't Work. Palettes Do.</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   :root{
     --bg:#0b0f18; --bg2:#111725; --panel:#141b2b; --line:#26304a;
@@ -12,32 +11,32 @@
     --mono:"IBM Plex Mono",ui-monospace,monospace;
   }
   *{box-sizing:border-box}
-  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;margin:0;
+  body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.6;margin:0;
     background-image:radial-gradient(1200px 600px at 70% -10%, #16223a 0%, rgba(11,15,24,0) 60%);}
   .wrap{max-width:820px;margin:0 auto;padding:52px 24px 96px}
   .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}
-  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,54px);line-height:1.02;letter-spacing:-.02em;margin:14px 0 16px;text-wrap:balance}
+  .eyebrow{font-family:var(--mono);font-size:14px;color:var(--cyan)}
+  h1{font-family:system-ui,-apple-system,sans-serif;font-weight:600;font-size:clamp(34px,6vw,54px);line-height:1.02;margin:14px 0 16px;text-wrap:balance}
   h1 em{font-style:italic;color:var(--cyan)}
   .deck{font-size:19px;color:var(--sub);max-width:60ch;line-height:1.5}
   .deck b{color:var(--ink);font-weight:600}
-  h2{font-family:Fraunces,serif;font-weight:600;font-size:26px;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+  h2{font-family:system-ui,-apple-system,sans-serif;font-weight:600;font-size:26px;margin:0 0 6px;text-wrap:balance}
   h3{font-weight:600;font-size:14px;margin:0}
   p{margin:.65em 0}
   section{margin-top:52px}
-  .tag{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+  .tag{font-family:var(--mono);font-size:14px;color:var(--faint);margin-bottom:10px}
   a{color:var(--cyan)}
 
   /* figure card — each is screenshot-friendly for LinkedIn */
   .fig{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px;margin-top:20px;box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 20px 50px -30px rgba(0,0,0,.8)}
-  .fig .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:2px}
-  .fig .figtitle{font-family:Fraunces,serif;font-size:22px;font-weight:600;margin:0 0 4px;line-height:1.15}
+  .fig .cap{font-family:var(--mono);font-size:14px;color:var(--cyan);margin-bottom:2px}
+  .fig .figtitle{font-family:system-ui,-apple-system,sans-serif;font-size:22px;font-weight:600;margin:0 0 4px;line-height:1.15}
   .fig .figsub{font-size:14px;color:var(--sub);margin:0 0 18px;max-width:58ch}
-  .fignote{font-size:12.5px;color:var(--faint);margin-top:14px;font-style:italic;line-height:1.5}
+  .fignote{font-size:14px;color:var(--faint);margin-top:14px;font-style:italic;line-height:1.5}
   svg{display:block;width:100%;height:auto;overflow:visible}
-  .axlab{font-family:var(--mono);font-size:11px;fill:var(--faint)}
-  .val{font-family:var(--mono);font-size:12px;fill:var(--ink);font-weight:500}
-  .pk{font-family:var(--mono);font-size:11px;fill:var(--cyan);font-weight:500}
+  .axlab{font-family:var(--mono);font-size:14px;fill:var(--faint)}
+  .val{font-family:var(--mono);font-size:14px;fill:var(--ink);font-weight:500}
+  .pk{font-family:var(--mono);font-size:14px;fill:var(--cyan);font-weight:500}
 
   /* dose bar rows */
   .bars{display:flex;flex-direction:column;gap:11px}
@@ -53,19 +52,19 @@
   .fp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
   .fpcard{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg2)}
   .fpcard.win{border-color:var(--cyan-soft);background:linear-gradient(180deg,var(--cyan-field),var(--bg2))}
-  .fpcard h3{font-family:Fraunces,serif;font-size:17px;font-weight:600;margin-bottom:3px}
-  .fpcard .who{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+  .fpcard h3{font-family:system-ui,-apple-system,sans-serif;font-size:17px;font-weight:600;margin-bottom:3px}
+  .fpcard .who{font-family:var(--mono);font-size:14px;color:var(--faint);margin-bottom:12px}
   .screen{border-radius:8px;padding:14px 12px;margin:10px 0;position:relative;overflow:hidden}
   .screen .glyph{font-weight:700;font-size:15px}
-  .screen .measure{font-family:var(--mono);font-size:10.5px;margin-top:6px;opacity:.85}
+  .screen .measure{font-family:var(--mono);font-size:14px;margin-top:6px;opacity:.85}
   .verdict{font-size:13px;margin-top:10px;line-height:1.45}
   .verdict b{color:var(--ink)}
-  .apca{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:20px;font-weight:500}
+  .apca{font-family:var(--mono);font-size:14px;padding:2px 7px;border-radius:20px;font-weight:500}
   .apca.bad{background:rgba(232,106,122,.15);color:var(--danger)}
   .apca.ok{background:rgba(79,211,232,.15);color:var(--cyan)}
 
   .keyline{background:var(--cyan-field);border:1px solid var(--cyan-soft);border-radius:14px;padding:20px 24px;margin-top:20px}
-  .keyline .k{font-family:Fraunces,serif;font-style:italic;font-size:21px;color:var(--ink);line-height:1.4;margin:0}
+  .keyline .k{font-family:system-ui,-apple-system,sans-serif;font-style:italic;font-size:21px;color:var(--ink);line-height:1.4;margin:0}
   .keyline .k b{font-style:normal;color:var(--cyan)}
 
   .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
@@ -73,12 +72,18 @@
   .two .nl{font-size:13.5px;color:var(--sub);margin-top:8px;line-height:1.5}
   .caveats{border-left:2px solid var(--line);padding-left:18px;margin-top:16px;color:var(--sub);font-size:14px}
   .caveats b{color:var(--ink)}
-  .foot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;font-family:var(--mono);line-height:1.9}
-  .byline{color:var(--sub);font-family:Inter,sans-serif;font-size:14px;margin-top:8px}
+  .foot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;font-family:var(--mono);line-height:1.9}
+  .byline{color:var(--sub);font-family:system-ui,-apple-system,sans-serif;font-size:14px;margin-top:8px}
   .byline b{color:var(--ink)}
   @media(max-width:640px){.fp{grid-template-columns:1fr}.two{grid-template-columns:1fr}.bar{grid-template-columns:120px 1fr 54px}}
 
   /* print: the screen design is dark by intent; PDF must be legible on paper */
+  /* plain page */
+  :root{--bg:#fff;--bg2:#fff;--panel:#fff;--line:#bbb;--ink:#111;--sub:#333;--faint:#444;--cyan:#0b5f78;--cyan-soft:#0b5f78;--cyan-field:#fff;--amber:#a85400;--danger:#a3122a;--mono:ui-monospace,Menlo,monospace}
+  body{background:#fff;font-size:18px} h1{font-weight:700;font-size:clamp(30px,5vw,40px);line-height:1.12} h1 em{font-style:normal;color:inherit}
+  .fig,.keyline,.fpcard,.fpcard.win{background:none;box-shadow:none;border-radius:0} .fig,.keyline{border:0;padding:0;margin-top:34px}
+  .track{background:#eee;border-radius:0}.fill,.fill.warm{border-radius:0;background:#0b5f78}.fill.warm{background:#a85400}.sw{border-color:#777;border-radius:0}
+  .keyline .k{font-style:normal;font-weight:600}.fignote{font-style:normal}
   @media print {
     :root{--ink:#14171f;--sub:#3a4250;--faint:#4a5260;--cyan:#0b6b7d;--danger:#a3122a}
     .keyline{background:#fff !important}
