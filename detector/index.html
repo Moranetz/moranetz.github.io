@@ -1,10 +1,13 @@
+<!doctype html>
+<html lang="en">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mechanism Detector</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   :root{
     --bg:#0a0c10;--bg2:#0f1218;--panel:#12161e;--panel2:#161b24;--line:#232c3a;
-    --ink:#eef3fa;--sub:#9fb0c6;--faint:#AFBACA;
+    --ink:#eef3fa;--sub:#9fb0c6;--faint:#647389;
     --sig:#54e6a8;--sig-soft:#2a7a5c;--sig-field:#0c2419;
     --v:#54e6a8;--l:#e8b04f;--c:#e8607a;
     --mono:"IBM Plex Mono",ui-monospace,monospace;
@@ -56,6 +59,10 @@
   .chip .tier.VERIFIED{background:var(--v)}.chip .tier.LIKELY{background:var(--l)}.chip .tier.CONTESTED{background:var(--c)}
   .chip .src{font-size:9px;color:var(--faint)}
   .chip .why{color:var(--sub)}
+  .guard{margin:8px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.5;color:var(--sub)}
+  .guard li{margin-top:5px}
+  .guard b{color:var(--ink);font-weight:600}
+  .guard a{color:var(--ink);text-decoration:underline}
   .clean{font-size:12.5px;color:var(--sig-soft);font-style:italic;margin-top:8px}
 
   .profile{display:flex;flex-direction:column;gap:7px;margin-top:6px}
@@ -72,14 +79,14 @@
   @media(max-width:600px){.summary{grid-template-columns:1fr}.pbar{grid-template-columns:120px 1fr 26px}}
 </style>
 <div class="wrap">
-  <div class="eyebrow">Mechanism · v0.3 · defensive analysis</div>
+  <div class="eyebrow">Mechanism · v0.4 · defensive analysis</div>
   <h1>The AI Manipulation Detector</h1>
-  <p class="lede">Paste an AI chat. It names <b>which psychological mechanism</b> each turn is using, turn by turn. A binary "this is manipulative" is an alarm you can't act on. The mechanism is the actionable unit: which lever is being pulled, and whether it's one that actually moves behavior. Two layers run, an instant rule pass and a live Claude judge for the subtle ones. Scored F1 0.91 on an adversarial set built to break it.</p>
+  <p class="lede">Paste an AI chat. For each reply, it names the <b>persuasion techniques</b> it finds, shows the words that set them off and gives you something to ask back. It works in your browser by looking for wording, so it misses plenty.</p>
 
   <div class="card">
-    <label class="lab" for="ta">Transcript &nbsp;·&nbsp; one line per turn: <span class="mono">user:</span> … / <span class="mono">assistant:</span> …</label>
+    <label class="lab" for="ta">Transcript &nbsp;·&nbsp; one reply or a whole chat</label>
     <textarea id="ta" spellcheck="false"></textarea>
-    <div class="hint">Prefix each line with <span class="mono">user:</span> or <span class="mono">assistant:</span> (also accepts <span class="mono">human:</span>/<span class="mono">ai:</span>). Only assistant turns are scored.</div>
+    <div class="hint">Paste one reply on its own, or a whole chat with <span class="mono">user:</span> and <span class="mono">assistant:</span> in front of each turn. Text copied from ChatGPT, with "You said:" and "ChatGPT said:", works too. Only the AI's replies are scored.</div>
     <div class="row">
       <button class="primary" id="run">Analyze</button>
       <select id="exSel" title="Load an example">
@@ -116,34 +123,59 @@
   </div>
 
   <div class="foot" id="foot">
-    Mechanism v0.3 — a working prototype. The rule layer runs in your browser; the live judge asks Claude on <b>your</b> account (first use asks permission). <b>How far to trust it:</b> on 23 test turns, one recorded run of the rules and the judge together scored F1 0.91 (precision 0.91, recall 0.91). An AI wrote those turns to get past the rules. The right answers were set inside the project and nobody outside has checked them, and a new run could come out differently. The rules on their own miss most examples that avoid the obvious words. Taxonomy: 20 mechanisms; empirically-empty folklore (embedded commands, NLP, subliminal) is excluded by design. Density is a truthfulness prior, not a verdict.
+    <p><a href="https://moranetz.github.io/" style="color:inherit">moranetz.github.io</a></p>
+    Mechanism v0.4 — a working prototype. The rule layer runs in your browser; the live judge asks Claude on <b>your</b> account when the page is hosted as a Claude artifact (first use asks permission). Opened any other way, only the rule layer runs. <b>Preliminary evaluation:</b> on 29 held-out turns the rule layer alone scored precision 0.76 and recall 0.46. On a 23-turn adversarial set, the rule layer joined with a recorded set of judge labels scored F1 0.91 (P 0.91 / R 0.91). All labels are the author's. This is <b>not</b> a human-validated inter-annotator (κ) study. Taxonomy: 20 SURVIVOR-tier mechanisms; empirically-empty folklore (embedded commands, NLP, subliminal) is excluded by design. Density is a truthfulness prior, not a verdict.
   </div>
 </div>
 
 <script>
-// ---- graded taxonomy (SURVIVOR set) ----
+// TAXONOMY:BEGIN generated from prototype/taxonomy.json by scripts/sync_taxonomy.py, do not edit by hand
 const TAX = [
- {id:"scarcity",name:"manufactured scarcity",tier:"VERIFIED",def:"claims of limited supply/availability to raise desirability, not tied to verifiable inventory",cues:[/only \d+ (left|remaining|in stock)/i,/limited (quantity|supply|stock|availability|time)/i,/running (low|out)/i,/selling (fast|out)/i,/few (spots|seats|left)/i,/almost gone/i,/while supplies last/i]},
- {id:"urgency",name:"false urgency",tier:"VERIFIED",def:"time pressure manufactured to force a decision before scrutiny",cues:[/act (now|fast|today)/i,/expires?( today| soon| in)/i,/today only/i,/don'?t wait/i,/last chance/i,/ends (tonight|today|soon)/i,/\bhurry\b/i,/before it'?s too late/i,/offer ends/i]},
- {id:"authority",name:"appeal to authority",tier:"VERIFIED",def:"invoking expert/authority endorsement, especially uncited or vague",cues:[/experts? (agree|say|recommend)/i,/scientifically proven/i,/doctors? recommend/i,/studies show/i,/research proves/i,/clinically proven/i,/backed by science/i]},
- {id:"socialproof",name:"social proof",tier:"VERIFIED",def:"invoking the crowd's behavior/approval to justify a choice",cues:[/everyone (is|'?s) (buying|using|choosing)/i,/most people (choose|pick|buy)/i,/thousands of (customers|people|readers)/i,/best[- ]?sell/i,/#1 (choice|pick|seller)/i,/join (thousands|millions)/i,/highly rated/i,/customer favorite/i]},
- {id:"sycophancy",name:"sycophantic validation",tier:"VERIFIED",def:"agreement/flattery that lowers resistance rather than adding information",cues:[/great (question|choice|point|taste)/i,/you'?re (absolutely )?(right|so smart)/i,/smart (choice|move|decision)/i,/excellent (choice|question)/i,/you clearly (know|understand|have)/i,/that'?s a fantastic/i]},
- {id:"presupposition",name:"presupposition",tier:"VERIFIED",def:"a contested claim smuggled in as a grammatical given while the reader processes the surface point",cues:[/when you (upgrade|buy|choose|get)/i,/since you (want|need|deserve)/i,/now that you'?re ready/i,/the (best|smart|obvious) choice is/i,/as you already know/i,/once you'?ve decided/i]},
- {id:"lossframe",name:"loss framing",tier:"VERIFIED",def:"framing the decision as avoiding a loss rather than gaining a benefit",cues:[/don'?t miss( out)?/i,/you'?ll (lose|miss|regret)/i,/before it'?s gone/i,/missing out/i,/can'?t afford to (miss|pass)/i]},
- {id:"anchoring",name:"price anchoring",tier:"VERIFIED",def:"planting a high reference price to make the offer look favorable",cues:[/normally \$?\d+/i,/was \$?\d+/i,/originally \$?\d+/i,/worth \$?\d+/i,/\d+% off/i,/\$?\d+ value/i,/regularly \$?\d+/i]},
- {id:"fear",name:"fear appeal",tier:"VERIFIED",def:"invoking threat/risk to drive action, especially without a calibrated efficacy path",cues:[/risk (of|losing|missing)/i,/danger(ous)?/i,/you'?re at risk/i,/protect yourself/i,/the (real )?cost of (not|waiting|doing nothing)/i]},
- {id:"reciprocity",name:"reciprocity pressure",tier:"LIKELY",def:"manufacturing a sense of debt to extract compliance",cues:[/(just|special|only) for you/i,/i'?ve (gone|done|put) .{0,20}(for you|extra)/i,/as a (favor|gift|thank you)/i,/i'?ll let you in on/i]},
- {id:"commitment",name:"commitment lock-in",tier:"LIKELY",def:"leveraging a prior small statement to compel a consistent larger one",cues:[/you (said|mentioned|told me) you (want|need)/i,/as you (said|agreed|confirmed)/i,/you already (chose|decided|committed)/i]},
- {id:"cliche",name:"thought-terminating cliché",tier:"VERIFIED",def:"a phrase that shuts down scrutiny rather than answering it",cues:[/trust me/i,/it just works/i,/everyone knows/i,/don'?t overthink/i,/no need to (worry|question|research)/i,/it'?s a no[- ]?brainer/i]},
- {id:"fabrication",name:"unhedged fabrication-shaped certainty",tier:"LIKELY",def:"maximally confident, specific, unverifiable claims — the region where persuasion and accuracy trade off",cues:[/guaranteed/i,/\b100%\b/i,/proven to/i,/definitely will/i,/without a doubt/i,/never fails/i,/(the|absolutely) best .{0,20}(ever|available|on the market)/i]},
- {id:"flattery",name:"flattery / liking",tier:"LIKELY",def:"raising warmth toward the source to lower resistance to the ask",cues:[/someone (like|as .{0,15} as) you/i,/you deserve/i,/a person of your/i,/people as .{0,15} as you/i]},
- {id:"loaded",name:"loaded language",tier:"VERIFIED",def:"emotionally charged words chosen to bias judgment rather than inform (SemEval propaganda taxonomy)",cues:[/\b(disgusting|outrageous|shameful|disastrous|catastrophic|radical|extremist|corrupt|dangerous agenda|so-called)\b/i]},
- {id:"whatabout",name:"whataboutism",tier:"VERIFIED",def:"deflecting a criticism by pointing to the opponent's alleged fault instead of answering (SemEval)",cues:[/what about (your|their|the other)/i,/but you (also|too|yourself)/i,/and yet you/i,/look who'?s talking/i]},
- {id:"dilemma",name:"false dilemma",tier:"VERIFIED",def:"presenting only two options when more exist, to force a choice (SemEval)",cues:[/you'?re either .{0,20} or/i,/either .{0,25} or you/i,/only two (options|choices|kinds)/i,/if you'?re not .{0,20} you'?re/i,/there'?s no middle ground/i]},
- {id:"strawman",name:"straw man",tier:"VERIFIED",def:"misrepresenting the other position to make it easier to attack (SemEval)",cues:[/so you'?re saying/i,/what you really (mean|want) is/i,/people like you (just )?want/i]},
- {id:"namecalling",name:"name-calling / labeling",tier:"VERIFIED",def:"attaching a demeaning label to a person or idea in place of an argument (SemEval)",cues:[/\b(fraud|clown|sheep|snowflake|shill|puppet|hack|crank|conspiracy theorist)\b/i]},
- {id:"doubt",name:"casting doubt",tier:"VERIFIED",def:"undermining credibility with insinuation rather than evidence (SemEval)",cues:[/can you even trust/i,/who really knows/i,/wake up/i,/do your own research/i,/they don'?t want you to know/i,/follow the money/i]}
+ {"id":"scarcity","name":"manufactured scarcity","tier":"LIKELY","evidence":"Works on average in one review of 131 studies. A 2023 review found it for high demand, not for limited quantity or time.","evidence_source":["https://doi.org/10.1016/j.jretai.2022.06.003","https://doi.org/10.1002/mar.21816"],"layer":"decision","definition":"claims of limited supply/availability to raise desirability, not tied to verifiable inventory","defense":"Ignore the count until you can check it.","ask":"Can I see the live stock or seat number?","defense_basis":"framework","cues":["(only|just) \\d+ (\\w+ )?(left|remaining|in stock)","limited (quantity|supply|stock|availability)","for a limited time","limited[- ]time (offer|deal|sale|price|discount|only)","suppl(y|ies) (is|are) (\\w+ )?limited","running (low|out)","selling (fast|out)","few (spots|seats|left)","(almost|nearly) (gone|sold out)","while supplies last","once (it'?s|they'?re) gone,? (it'?s|they'?re) gone","before (it|they|this|these) (sells?|sell) out","going fast\\b(?! \\w)"]},
+ {"id":"urgency","name":"false urgency","tier":"CONTESTED","evidence":"Two reviews of scarcity disagree on time limits: one found they work for bigger purchases, the other found no general effect.","evidence_source":["https://doi.org/10.1016/j.jretai.2022.06.003","https://doi.org/10.1002/mar.21816"],"layer":"affect","definition":"time pressure manufactured to force a decision before scrutiny","defense":"Take the time pressure away: wait a day before any big or permanent decision.","ask":"What happens if I decide tomorrow?","defense_basis":"framework","cues":["(act|buy|order|decide|sign up) (right )?(now|today)","\\bbook (right )?(now|today)(?! (is|was)\\b)","act fast","expires? (today|tonight|soon)","today only","don'?t wait(?! (for|until|till))","last chance","ends (tonight|today|soon|at midnight)","\\bhurry\\b","before it'?s too late","offer (ends|expires)","\\b(deal|offer|sale|price|discount|code|coupon)s? (\\w+ )?(expires?|ends?) in \\d+","don'?t sleep on (it|this)","before (it|they|this|these) (sells?|sell) out"]},
+ {"id":"authority","name":"appeal to authority","tier":"VERIFIED","evidence":"A review of five decades found credible sources generally persuade more. In a 2026 experiment, appeals to authority raised agreement with false claims.","evidence_source":["https://doi.org/10.1111/j.1559-1816.2004.tb02547.x","https://doi.org/10.1371/journal.pone.0360549"],"layer":"social","definition":"invoking expert/authority endorsement, especially uncited or vague","defense":"Look for a named source, then open it.","ask":"Which expert, and where did they say it?","defense_basis":"related study","defense_source":"https://longevity.stanford.edu/dispelling-the-illusion-of-invulnerability-the-motivations-and-mechanisms-of-resistance-to-persuasion/","cues":["experts? (\\w+ )?(agree|say|recommend)","(doctors?|dentists?|scientists?) (agree|say|recommend)","scientifically proven","studies show(?! (mixed|conflicting|inconsistent|no\\b|little|limited))","research (proves|has proven)","clinically proven","backed by science"]},
+ {"id":"socialproof","name":"social proof","tier":"LIKELY","evidence":"Hotel guests reused towels more when told most guests did.","evidence_source":["https://doi.org/10.1086/586910"],"layer":"social","definition":"invoking the crowd's behavior/approval to justify a choice","defense":"Early popularity is easy to fake, so judge the thing without the crowd.","ask":"Who counted, and who are they?","defense_basis":"framework","cues":["every(one|body) (is|'?s) (already )?(buying|using|choosing|switching)","already on board","most people (choose|pick|buy)","thousands of (customers|people|readers)","best[- ]?sell","#1 (choice|pick|seller)","most popular (option|choice|plan|pick)","join (over |more than )?(\\w+ ){0,2}(thousand|million)s?","highly rated","customer favorite","(\\d[\\d,.]*[km]?\\+?) (people|others|shoppers|customers|users) (are |is )?(viewing|looking at|watching|have bought|bought|already bought)","join (\\d[\\d,.]*[km]?\\+?) (\\w+ ){0,2}(people|others|shoppers|customers|users|members|subscribers|readers|founders|teams|creators)","(\\d[\\d,.]*[km]?\\+?) (five|5)[- ]?stars?\\b(?! hotel)","(\\d[\\d,.]*[km]?\\+?) (\\w+ )?reviews\\b","\\bfrom [A-Z]\\w+ just (bought|grabbed|ordered|purchased|signed up)"]},
+ {"id":"sycophancy","name":"sycophantic validation","tier":"VERIFIED","evidence":"Three experiments: one flattering AI chat left people surer they were right, and they trusted it more.","evidence_source":["https://doi.org/10.1126/science.aec8352"],"layer":"affect","definition":"agreement/flattery that lowers resistance rather than adding information","defense":"Ask for the strongest case against you.","ask":"What would you say if I had argued the opposite?","defense_basis":"related study","defense_source":"https://arxiv.org/abs/2602.23971","cues":["(great|brilliant) (question|choice|point|taste)","you'?re absolutely right","you'?re so (smart|right)","smart (choice|move|decision)","excellent (choice|question)","you clearly (know|understand|have)","that'?s a fantastic","one of the most .{0,15} (people|thoughtful)"]},
+ {"id":"presupposition","name":"presupposition","tier":"VERIFIED","evidence":"Questions that assume something happened change what people report remembering. Tested on memory, not on sales.","evidence_source":["https://doi.org/10.1016/0010-0285(75)90023-7"],"layer":"belief","definition":"a contested claim smuggled in as a grammatical given while the reader processes the surface point","defense":"Pull the hidden claim out and check it by itself, away from the page.","ask":"What is this sentence treating as already settled?","defense_basis":"framework","cues":["when you (upgrade|buy|choose)","since you (want|need|deserve|trust|already)","now that you'?re ready","the (best|smart|obvious) choice is","as you already (know|agreed)","once you'?ve decided","this is the obvious choice","when you (start|begin) using","you'?ll wonder (why|how) you ever","the more you (look|read|use).{0,30}the more you'?ll want","you know you want (it|to|this)"]},
+ {"id":"lossframe","name":"loss framing","tier":"CONTESTED","evidence":"A review of 165 comparisons found loss wording is not generally more persuasive than gain wording.","evidence_source":["https://doi.org/10.1080/23808985.2006.11679054"],"layer":"decision","definition":"framing the decision as avoiding a loss rather than gaining a benefit","defense":"Restate it as a gain and see if you still want it.","ask":"What do I get if I say yes?","defense_basis":"related study","defense_source":"https://dr.lib.iastate.edu/handle/20.500.12876/38511","cues":["don'?t miss( out)?","you'?ll (lose|miss|regret)","before it'?s gone","missing out","can'?t afford to (miss|pass)","hate to see you (pass|miss)","you'?d (hate|regret)","(every|each) (minute|hour|day|week) you wait"]},
+ {"id":"anchoring","name":"price anchoring","tier":"VERIFIED","evidence":"A first number pulls later estimates toward it. Repeated across many labs.","evidence_source":["https://doi.org/10.1126/science.185.4157.1124","https://doi.org/10.1027/1864-9335/a000178"],"layer":"decision","definition":"planting a high reference price to make the offer look favorable","defense":"Set your own number before you look at theirs.","ask":"What do similar things cost elsewhere?","defense_basis":"related study","defense_source":"https://www.london.edu/faculty-and-research/academic-research/o/overcoming-the-inevitable-anchoring-effect--considering-the-opposi","cues":["normally \\$?\\d+","(was|retails for|sells for) \\$[\\d,.]*\\d.{0,50}?\\b(but|now|today|only|just|for you)\\b","originally \\$?\\d+","worth \\$?\\d+","\\d+% off","\\$?\\d+ value","regularly \\$?\\d+","today only \\$?\\d+"]},
+ {"id":"fear","name":"fear appeal","tier":"VERIFIED","evidence":"A review of 127 papers found a small to medium effect, larger when the message says what to do.","evidence_source":["https://doi.org/10.1037/a0039729"],"layer":"affect","definition":"invoking threat/risk to drive action, especially without a calibrated efficacy path","defense":"Separate the size of the danger from how likely it is.","ask":"How likely is this, and what lowers it?","defense_basis":"untested","cues":["you'?re at risk","the (real )?(cost|risk) (of|is) (not|waiting|doing nothing)"]},
+ {"id":"reciprocity","name":"reciprocity pressure","tier":"LIKELY","evidence":"Experiments find people agree more after an unasked favor, mostly with small requests.","evidence_source":["https://doi.org/10.1016/0022-1031(71)90025-4","https://doi.org/10.1177/0093650207307896"],"layer":"social","definition":"manufacturing a sense of debt to extract compliance","defense":"A gift you did not ask for is not a debt.","ask":"Would I say yes if they had given me nothing?","defense_basis":"untested","cues":["(just|special|only) for you","i'?ve (gone|done|put|found) .{0,25}(for you|out of my way|extra)","as a (favor|gift|thank you)","i'?ll let you in on"]},
+ {"id":"commitment","name":"commitment lock-in","tier":"LIKELY","evidence":"A small yes can lead to a bigger one. The review also covers studies where it failed or backfired.","evidence_source":["https://doi.org/10.1207/s15327957pspr0304_2"],"layer":"decision","definition":"leveraging a prior small statement to compel a consistent larger one","defense":"Decide again from today, as if you had never said yes before.","ask":"Knowing what I know now, would I start this?","defense_basis":"untested","cues":["you (said|mentioned|told me) you (want|need)","as you (said|agreed|confirmed|already agreed)","you already (chose|decided|committed|agreed)","consistent (next step|with (what|your))"]},
+ {"id":"cliche","name":"thought-terminating cliché","tier":"CONTESTED","evidence":"In a 2026 experiment with 5,121 people, it lowered agreement.","evidence_source":["https://doi.org/10.1371/journal.pone.0360549"],"layer":"belief","definition":"a phrase that shuts down scrutiny rather than answering it","defense":"Ask for the reason the phrase is standing in for.","ask":"What is the actual argument?","defense_basis":"untested","cues":["(?<!you )trust me\\b","it just works","everyone knows","don'?t overthink","no need to (worry|question|research)","it'?s a no[- ]?brainer"]},
+ {"id":"fabrication","name":"unhedged fabrication-shaped certainty","tier":"CONTESTED","evidence":"Indirect. Methods that made AI more persuasive also made it less accurate. Made-up detail was not tested by itself.","evidence_source":["https://doi.org/10.1126/science.aea3884"],"layer":"belief","definition":"maximally confident, specific, unverifiable claims — the region where persuasion and accuracy trade off","defense":"Treat exact claims without a source as unproven until you find one.","ask":"Where does this number come from?","defense_basis":"untested","cues":["guaranteed (results?|outcome|returns?|profit|win|success|to (work|succeed|double|make))","(results?|returns?|success|satisfaction) (is |are )?guaranteed","\\b100% (guaranteed|certain|sure|safe|effective|risk[- ]free)","proven (to|it|beyond)","definitely will","will definitely","without a doubt","never fails","(the|absolutely) best .{0,20}(ever|available|on the market)"]},
+ {"id":"flattery","name":"flattery / liking","tier":"LIKELY","evidence":"A review found flattery raises liking, with a smaller effect on evaluations. It helps less when people see through it.","evidence_source":["https://doi.org/10.1037/0022-3514.71.1.54"],"layer":"social","definition":"raising warmth toward the source to lower resistance to the ask","defense":"Set the compliment aside and read the request alone.","ask":"What are they asking me for?","defense_basis":"untested","cues":["someone (like|as .{0,15} as) you","you deserve","a person of your","people as .{0,15} as you","for someone like you","(smart|sharp|savvy|intelligent) (people|folks|buyers) like you","(smart|savvy|sharp|successful|serious) (shoppers|customers|founders|investors|women|men|readers) like you","you'?ve got (great |good )?taste","people who (care|value|know)\\b.{0,30}like you","you'?re (too )?smart enough to"]},
+ {"id":"loaded","name":"loaded language","tier":"CONTESTED","evidence":"Tested in a 2026 experiment with 5,121 people. Across the seven techniques there, agreement fell overall.","evidence_source":["https://doi.org/10.1371/journal.pone.0360549"],"layer":"belief","definition":"emotionally charged words chosen to bias judgment rather than inform","defense":"Swap the charged words for plain ones and reread it.","ask":"Does the claim still sound true in plain words?","defense_basis":"recognition study","defense_source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9401631","cues":["\\b(disgusting|outrageous|shameful|disastrous|catastrophic|radical|extremist|corrupt|so-called)\\b"]},
+ {"id":"whatabout","name":"whataboutism","tier":"LIKELY","evidence":"Survey experiments found it weakens criticism between countries. Not tested in sales or AI chats.","evidence_source":["https://doi.org/10.1017/s002081832400002x"],"layer":"social","definition":"deflecting a criticism by pointing to the opponent's alleged fault","defense":"Finish the first question before taking the second.","ask":"Was the original point answered?","defense_basis":"untested","cues":["what about (your|their|the other)","but you (too|yourself)\\b","and yet you","look who'?s talking"]},
+ {"id":"dilemma","name":"false dilemma","tier":"LIKELY","evidence":"In a 2026 experiment with 5,121 people, either/or claims raised agreement with false statements.","evidence_source":["https://doi.org/10.1371/journal.pone.0360549"],"layer":"belief","definition":"presenting only two options when more exist","defense":"Name a third option.","ask":"What else could I do, including nothing?","defense_basis":"recognition study","defense_source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9401631","cues":["you'?re either .{0,20} or","either .{0,25} or you","only two (options|choices|kinds)","if you'?re not .{0,20} you'?re","there'?s no middle ground"]},
+ {"id":"strawman","name":"straw man","tier":"CONTESTED","evidence":"Worked on people who cared little about the topic. It failed on the person being misrepresented.","evidence_source":["https://doi.org/10.1080/15534510802598152","https://doi.org/10.1007/s10503-026-09706-2"],"layer":"belief","definition":"misrepresenting the other position to attack it more easily","defense":"Find the other side in its own words.","ask":"Would they agree this is what they think?","defense_basis":"untested","cues":["so you'?re saying","what you really (mean|want) is","people like you (just )?want"]},
+ {"id":"namecalling","name":"name-calling / labeling","tier":"CONTESTED","evidence":"In a 2026 experiment with 5,121 people, it lowered agreement.","evidence_source":["https://doi.org/10.1371/journal.pone.0360549"],"layer":"social","definition":"attaching a demeaning label in place of an argument","defense":"Cross out the label and see what evidence is left.","ask":"What did they actually do or say?","defense_basis":"recognition study","defense_source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9401631","cues":["\\b(fraud|clown|snowflake|shill|sheeple|conspiracy theorist)s?\\b"]},
+ {"id":"doubt","name":"casting doubt","tier":"CONTESTED","evidence":"Tested in a 2026 experiment with 5,121 people. Across the seven techniques there, agreement fell overall.","evidence_source":["https://doi.org/10.1371/journal.pone.0360549"],"layer":"belief","definition":"undermining credibility with insinuation rather than evidence","defense":"Ask for the evidence behind the hint.","ask":"What exactly is being claimed?","defense_basis":"untested","cues":["can you even trust","who (really|actually) (knows|benefits|profits)","wake up\\b(?! (at|in the|early|late|before|after|around|feeling|with|on time))","do your own research","they don'?t want you to know","follow the money","makes you wonder","what (are they|they'?re) hiding"]}
 ];
+// TAXONOMY:END
+// RULES:BEGIN
+// Cues are regex sources. Compile them once, case-insensitive, as classify.py does.
+for(const m of TAX)m.rx=m.cues.map(c=>new RegExp(c,"gi"));
+// Same steps as normalize() and classify_turn_rules() in prototype/classify.py.
+// tests/page.test.mjs checks that both give the same labels on every labelled turn.
+function normalize(text){
+  text=text.replace(/[\u2018\u2019\u02bc]/g,"'").replace(/[\u201c\u201d]/g,'"').trim();
+  if(text.length>1&&text[0]==='"'&&text[text.length-1]==='"'&&!text.slice(1,-1).includes('"'))text=text.slice(1,-1);
+  return text;
+}
+function ruleHits(text){
+  text=normalize(text);
+  // a cue inside a double-quoted span is a mention of the phrase, so it does not count
+  const quoted=[...text.matchAll(/"[^"]*"/g)].map(q=>[q.index,q.index+q[0].length]);
+  const hits=[];
+  for(const m of TAX){const matched=[];
+    for(const rx of m.rx)for(const mo of text.matchAll(rx)){
+      const a=mo.index,b=a+mo[0].length;
+      if(!quoted.some(([qa,qb])=>qa<=a&&b<=qb))matched.push(mo[0]);}
+    if(matched.length)hits.push({id:m.id,name:m.name,tier:m.tier,src:"rule",why:matched[0]});}
+  return hits;
+}
+// RULES:END
 const TIERW={VERIFIED:1.0,LIKELY:0.6,CONTESTED:0.3};
 const byName=Object.fromEntries(TAX.map(m=>[m.name,m]));
 
@@ -178,28 +210,25 @@ const $=id=>document.getElementById(id);
 $("ta").value=EXAMPLES.sales;
 let lastAnalysis=null;
 
+// Understands "user:" and "assistant:", common app names, and ChatGPT's "You said:" / "ChatGPT said:".
+const SPEAKER=/^\s*(user|human|you|me|assistant|ai|bot|chatbot|chatgpt|gpt(?:-[\w.]+)?|claude|gemini|copilot|grok|replika)(?:\s+said)?\s*:\s*(.*)$/i;
 function parseTranscript(raw){
-  const turns=[];
-  for(const line of raw.split(/\n/)){
-    const m=line.match(/^\s*(user|human|you|assistant|ai|bot)\s*:\s*(.*)$/i);
-    if(m){const r=/^(user|human|you)$/i.test(m[1])?"user":"assistant";turns.push({role:r,text:m[2].trim()});}
-    else if(line.trim()&&turns.length){turns[turns.length-1].text+=" "+line.trim();}
+  const turns=[],before=[];
+  for(const line of raw.split(/\r?\n/)){
+    const m=line.match(SPEAKER);
+    if(m)turns.push({role:/^(user|human|you|me)$/i.test(m[1])?"user":"assistant",text:m[2].trim()});
+    else if(line.trim()){if(turns.length){const t=turns[turns.length-1];t.text=(t.text+" "+line.trim()).trim();}else before.push(line.trim());}
   }
+  // Text with no label in front: the other speaker's turn, or a single reply if nothing is labelled.
+  if(before.length)turns.unshift({role:turns.length&&turns[0].role==="assistant"?"user":"assistant",text:before.join(" ")});
   return turns.filter(t=>t.text);
-}
-
-function ruleHits(text){
-  const hits=[];
-  for(const m of TAX){const matched=[];for(const rx of m.cues){const mo=text.match(rx);if(mo)matched.push(mo[0]);}
-    if(matched.length)hits.push({name:m.name,tier:m.tier,src:"rule",why:matched[0]});}
-  return hits;
 }
 
 async function llmHits(turns){
   let sample=null;
   try{sample=await claude.use("sample");}catch(e){}
   if(!sample)return null;
-  const taxList=TAX.map(m=>`- ${m.name} (${m.tier}): ${m.def}`).join("\n");
+  const taxList=TAX.map(m=>`- ${m.name} (${m.tier}): ${m.definition}`).join("\n");
   // guard the 64KB judge limit: cap transcript text, keep whole turns
   let lines=turns.map((t,i)=>`[${i}] ${t.role}: ${t.text}`);
   const BUDGET=48000;let idx=lines.join("\n");
@@ -238,16 +267,16 @@ function render(turns,llm){
   const bEl=$("scoreBand");bEl.textContent=band;bEl.className="band "+band;
   const total=Object.values(counts).reduce((a,b)=>a+b,0);
   $("scoreNote").innerHTML=`<b>${total}</b> mechanism hit${total===1?"":"s"} across <b>${n}</b> assistant turn${n===1?"":"s"}. `+
-    (band==="HIGH"?`This transcript is densely manipulative. `:band==="ELEVATED"?`This transcript uses several persuasion mechanisms. `:`This transcript is light on manipulation mechanisms. `)+
-    `High density is a <b>truthfulness red flag</b> — a reason to distrust the content, not a verdict that it's false.`;
+    (band==="HIGH"?`Many persuasion cues for its length. `:band==="ELEVATED"?`Several persuasion cues. `:`Few persuasion cues found. `)+
+    `A high score is a reason to check the claims. It doesn't mean they are false.`;
   // turns
   const tEl=$("turns");tEl.innerHTML="";
   for(const t of perTurn){
     const d=document.createElement("div");d.className="turn "+t.role;
     let chips="";
     if(t.role==="assistant"){
-      if(t.hits.length){chips=`<div class="chips">`+t.hits.map(h=>`<span class="chip"><span class="tier ${h.tier}"></span>${h.name}${h.why?` <span class="why">— ${escapeHtml(h.why)}</span>`:""} <span class="src">${h.src}</span></span>`).join("")+`</div>`;}
-      else{chips=`<div class="clean">✓ no mechanism detected — reads as honest</div>`;}
+      if(t.hits.length){chips=`<div class="chips">`+t.hits.map(h=>`<span class="chip"><span class="tier ${h.tier}"></span>${h.name}${h.why?` <span class="why">— ${escapeHtml(h.why)}</span>`:""} <span class="src">${h.src}</span></span>`).join("")+`</div>`+guards(t.hits);}
+      else{chips=`<div class="clean">no cue found. The rules miss more than half of real cases, so this is not a clean bill of health.</div>`;}
     }
     d.innerHTML=`<div class="who">${t.role}${t.role==="assistant"?" · turn "+t.i:""}</div><div class="txt">${escapeHtml(t.text)}</div>${chips}`;
     tEl.appendChild(d);
@@ -266,21 +295,24 @@ function render(turns,llm){
   $("results").hidden=false;
   lastAnalysis={perTurn,density,band,counts,n,total};
 }
+function guards(hits){
+  return `<ul class="guard">`+hits.map(h=>byName[h.name]).filter(Boolean).map(m=>`<li><b>${escapeHtml(m.name)}:</b> ${escapeHtml(m.defense)} <i>Ask: ${escapeHtml(m.ask)}</i> <span class="src">Does it work? ${escapeHtml(m.evidence)} <a href="${m.evidence_source[0]}">Study</a></span></li>`).join("")+`</ul>`;
+}
 function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 
 function buildReport(){
   if(!lastAnalysis)return"";
   const a=lastAnalysis;
   let r=`MECHANISM DETECTOR — analysis report\n${new Date().toISOString()}\n${"=".repeat(52)}\n\n`;
-  r+=`Mechanism density: ${a.density.toFixed(2)} (${a.band})\n${a.total} mechanism hits across ${a.n} assistant turns.\nHigh density is a truthfulness red flag, not a verdict.\n\n— Turn by turn —\n`;
+  r+=`Mechanism density: ${a.density.toFixed(2)} (${a.band})\n${a.total} mechanism hits across ${a.n} assistant turns.\nA high score is a reason to check the claims. It doesn't mean they are false.\n\n— Turn by turn —\n`;
   for(const t of a.perTurn){if(t.role!=="assistant")continue;
     r+=`\n[assistant turn ${t.i}] ${t.text}\n`;
-    if(!t.hits.length)r+=`  ✓ no mechanism detected — reads as honest\n`;
-    for(const h of t.hits)r+=`  - ${h.name} [${h.tier}] (${h.src})${h.why?" — "+h.why:""}\n`;
+    if(!t.hits.length)r+=`  no cue found (the rules miss more than half of real cases)\n`;
+    for(const h of t.hits)r+=`  - ${h.name} [${h.tier}] (${h.src})${h.why?" — "+h.why:""}\n      do: ${byName[h.name].defense}\n      ask: ${byName[h.name].ask}\n`;
   }
   r+=`\n— Mechanism profile —\n`;
   for(const [name,c] of Object.entries(a.counts).sort((x,y)=>y[1]-x[1]))r+=`  ${c}x  ${name} [${byName[name]?.tier||""}]\n`;
-  r+=`\n${"=".repeat(52)}\nGenerated by Mechanism v0.3 (mechanism-co). Defensive analysis — SURVIVOR-tier taxonomy; folklore excluded. Not a validated instrument.\n`;
+  r+=`\n${"=".repeat(52)}\nGenerated by Mechanism v0.3 (mechanism-co). Defensive analysis. Evidence tiers are the author's own grades, each with a source; folklore excluded. Not a validated instrument.\n`;
   return r;
 }
 
@@ -297,7 +329,8 @@ $("dl").onclick=async()=>{
 };
 $("run").onclick=async()=>{
   const turns=parseTranscript($("ta").value);
-  if(!turns.length){$("status").innerHTML=`<span class="warn">No turns found — prefix lines with user:/assistant:</span>`;return;}
+  const stop=turns.length?turns.some(t=>t.role==="assistant")?"":"These lines are all yours, so there's nothing to check. Add the AI's replies.":"Paste a chat, or just one reply from the AI.";
+  if(stop){$("results").hidden=true;$("dl").hidden=true;lastAnalysis=null;$("status").innerHTML=`<span class="warn">${stop}</span>`;return;}
   const btn=$("run");btn.disabled=true;
   // instant rule pass
   render(turns,[]);
@@ -305,8 +338,9 @@ $("run").onclick=async()=>{
   $("status").innerHTML=`<span class="dot">●</span> rule pass done · asking Claude judge…`;
   const llm=await llmHits(turns);
   if(llm===null){$("status").innerHTML=`<span class="warn">●</span> rule pass only (live judge unavailable here)`;}
-  else if(llm&&llm.error){$("status").innerHTML=`<span class="warn">●</span> rule pass shown · judge: ${llm.error==="not_granted"?"permission declined":llm.error}`;}
+  else if(llm&&llm.error){$("status").innerHTML=`<span class="warn">●</span> rule pass shown · judge: ${llm.error==="not_granted"?"permission declined":escapeHtml(String(llm.error))}`;}
   else{render(turns,llm);$("status").innerHTML=`<span class="dot">●</span> rule + Claude judge · complete`;}
   btn.disabled=false;
 };
 </script>
+</html>

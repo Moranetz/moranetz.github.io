@@ -356,7 +356,8 @@ header .tagline {
   inset: 8px;
   z-index: 2;
   opacity: 0;
-  transition: opacity 0.5s ease 0.3s;
+  visibility: hidden; /* keeps its link out of the tab order until the bottle is open */
+  transition: opacity 0.5s ease 0.3s, visibility 0s 0.8s;
   pointer-events: none;
   border-radius: 6px;
   overflow: hidden;
@@ -364,6 +365,8 @@ header .tagline {
 
 .bottle.opened .preview-area {
   opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease 0.3s;
   pointer-events: auto;
 }
 
@@ -1088,7 +1091,7 @@ footer p {
 
 <div class="otc">
   <div class="otc-title">&#9656; Clinical Trials</div>
-  <div class="otc-sub">What happened when I checked, including where I was wrong.</div>
+  <div class="otc-sub">What happened when I checked, including where I was wrong. <a href="/research/" style="color:inherit">The longer papers are here.</a></div>
   <div class="otc-shelf">
     <a class="otc-item" href="https://github.com/Moranetz/closing-evidence-atlas" target="_blank" rel="noopener noreferrer" style="--glow:#E87461">
       <div class="otc-name">Closing Evidence Atlas</div>
@@ -1383,21 +1386,19 @@ const projects = [
     tags: ['SwiftUI', 'SwiftData', 'iOS 17'],
     url: 'https://github.com/moranetz/WeighIt',
     rotate: -2,
-    hasCanvas: true,
-    canvasId: 'cv1'
+    hasCanvas: false
   },
   {
     chem: 'vasopressin',
     chemName: 'VASOPRESSIN',
     project: 'Stillness',
     desc: 'Four quiet scenes that draw themselves, with sound made as you listen.',
-    rx: 'FRC-2026',
+    rx: 'STL-2026',
     dose: '4 scenes',
     tags: ['SwiftUI', 'Canvas', 'Audio Synthesis'],
     private: true, // repo exists but is private — no public link
     rotate: -1,
-    hasCanvas: true,
-    canvasId: 'cv2'
+    hasCanvas: false
   },
   {
     chem: 'acetylcholine',
@@ -1530,6 +1531,9 @@ function buildBottle(project, idx) {
   const bottle = createElement('div', 'bottle');
   bottle.dataset.chem = project.chem;
   bottle.dataset.idx = idx;
+  bottle.tabIndex = 0;
+  bottle.setAttribute('role', 'button');
+  bottle.setAttribute('aria-label', `${project.project}. ${project.desc}`);
   bottle.style.transform = `rotate(${project.rotate}deg)`;
 
   const cap = createElement('div', 'cap');
@@ -1748,6 +1752,12 @@ document.querySelectorAll('.bottle').forEach(bottle => {
       });
       activeAnims.set(idx, cancel);
     }
+  });
+
+  bottle.addEventListener('keydown', (e) => {
+    if (e.target !== bottle || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    bottle.click();
   });
 
   // hover sounds
